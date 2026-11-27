@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dompet Keluarga — Target &amp; Kalkulator 50/30/20</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">Dompet <span>Keluarga</span></div>
+  <nav class="nav">
+    <a href="index.html">Dashboard</a>
+    <a href="tagihan.html">Tagihan</a>
+    <a href="banding.html">Banding</a>
+    <a class="aktif" href="target.html">Target</a>
+    <a href="transaksi.html">Transaksi</a>
+  </nav>
+  <div class="bulan">November 2026 · Keluarga Wijaya</div>
+</header>
+
+<main class="board">
+  <h1 class="judul">Target tabungan keluarga</h1>
+  <p class="subjudul">Total terkumpul <b>Rp50.850.000</b> di 4 target. Dana darurat jalan duluan — tanpa itu, satu tagihan rumah sakit bisa menghabiskan tabungan lain.</p>
+
+  <section class="target-grid" id="target-grid"></section>
+
+  <div class="panel">
+    <h2>Kalkulator 50/30/20 — coba dengan gajimu sendiri</h2>
+    <p class="ket">Masukkan pemasukan bulanan. Aturannya: 50% kebutuhan, 30% keinginan, 20% tabungan.</p>
+    <form class="sebaris" id="form-kalkulator">
+      <label for="kalk-pemasukan">Pemasukan per bulan (Rp)</label>
+      <input id="kalk-pemasukan" type="number" value="12500000" min="1000000" step="50000" style="width:170px">
+      <button type="submit">Hitung</button>
+    </form>
+    <div class="kalk">
+      <div class="hasil"><div class="label">Kebutuhan — 50%</div><div class="nilai" id="kalk-butuh"></div><div class="banding" id="kalk-butuh-banding"></div></div>
+      <div class="hasil"><div class="label">Keinginan — 30%</div><div class="nilai" id="kalk-ingin"></div><div class="banding" id="kalk-ingin-banding"></div></div>
+      <div class="hasil"><div class="label">Tabungan — 20%</div><div class="nilai" id="kalk-tabung"></div><div class="banding" id="kalk-tabung-banding"></div></div>
+    </div>
+    <p class="catatan">Bandingkan dengan Keluarga Wijaya: kebutuhan Rp6.222.000 (di bawah jatah Rp6.250.000), keinginan Rp2.430.000 (jauh di bawah Rp3.750.000), tabungan Rp2.500.000 (tepat 20%).</p>
+  </div>
+
+  <p class="kaki">Setoran tiap target dihitung dari sisa dan tabungan bulanan keluarga; perkiraan tuntas memakai setoran itu, bukan janji.</p>
+</main>
+
+<script type="module" src="target.js"></script>
+</body>
+</html>

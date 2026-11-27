@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dompet Keluarga — Tagihan &amp; Kalender Jatuh Tempo, November 2026</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">Dompet <span>Keluarga</span></div>
+  <nav class="nav">
+    <a href="index.html">Dashboard</a>
+    <a class="aktif" href="tagihan.html">Tagihan</a>
+    <a href="banding.html">Banding</a>
+    <a href="target.html">Target</a>
+    <a href="transaksi.html">Transaksi</a>
+  </nav>
+  <div class="bulan">November 2026 · Keluarga Wijaya</div>
+</header>
+
+<main class="board">
+  <h1 class="judul">Tagihan &amp; kalender jatuh tempo</h1>
+  <p class="subjudul">9 tagihan bulan ini, total <b>Rp4.831.000</b> — 7 sudah lunas (Rp3.442.000), 2 menunggu (Rp1.389.000). Tandai lunas begitu dibayar.</p>
+
+  <div class="kolom2">
+    <div class="panel">
+      <h2>Daftar tagihan November</h2>
+      <table>
+        <thead><tr><th>Tagihan</th><th class="angka">Jatuh tempo</th><th class="angka">Jumlah</th><th>Status</th><th></th></tr></thead>
+        <tbody id="tabel-tagihan"></tbody>
+      </table>
+      <form class="sebaris" id="form-tagihan">
+        <label>Tambah tagihan:</label>
+        <input id="tagihan-nama" value="Langganan gym" size="14" aria-label="Nama tagihan">
+        <input id="tagihan-jumlah" type="number" value="250000" min="1000" step="1000" style="width:110px" aria-label="Jumlah rupiah">
+        <input id="tagihan-tanggal" type="number" value="27" min="1" max="30" style="width:64px" aria-label="Tanggal jatuh tempo">
+        <button type="submit">Tambah</button>
+      </form>
+      <p class="pesan" id="pesan-tagihan"></p>
+    </div>
+
+    <div class="panel">
+      <h2>Kalender November 2026</h2>
+      <p class="ket">Tanggal kuning = ada tagihan jatuh tempo. 1 November 2026 jatuh hari Minggu.</p>
+      <div class="kalender" id="kalender"></div>
+      <p class="catatan">Listrik, air, internet, cicilan, BPJS, dan SPP sudah termasuk dalam kategori Kebutuhan November; kartu kredit melunasi belanja Oktober, jadi tidak dihitung dua kali.</p>
+      <p class="catatan"><b>Yang menunggu:</b> Streaming Rp149.000 (25 Nov) dan Kartu kredit Rp1.240.000 (28 Nov) — siapkan Rp1.389.000 sebelum tanggalnya.</p>
+    </div>
+  </div>
+
+  <p class="kaki">Semua tagihan di atas dibayar dari rekening gaji yang sama; begitu ditandai lunas, total di halaman ini ikut berubah.</p>
+</main>
+
+<script type="module" src="tagihan.js"></script>
+</body>
+</html>

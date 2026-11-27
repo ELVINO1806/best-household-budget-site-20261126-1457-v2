@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dompet Keluarga — Banding Oktober vs November 2026</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">Dompet <span>Keluarga</span></div>
+  <nav class="nav">
+    <a href="index.html">Dashboard</a>
+    <a href="tagihan.html">Tagihan</a>
+    <a class="aktif" href="banding.html">Banding</a>
+    <a href="target.html">Target</a>
+    <a href="transaksi.html">Transaksi</a>
+  </nav>
+  <div class="bulan">November 2026 · Keluarga Wijaya</div>
+</header>
+
+<main class="board">
+  <h1 class="judul">Banding bulan lalu: Oktober vs November 2026</h1>
+  <p class="subjudul">Pemasukan sama, Rp12.500.000. Yang berubah: cara keluarga ini membelanjakannya.</p>
+
+  <div class="pita">November <b>hemat <span class="angka-besar">Rp936.000</span></b> dari Oktober — pengeluaran turun dari Rp9.588.000 ke Rp8.652.000, tabungan naik dari Rp2.000.000 ke <b>Rp2.500.000</b>.</div>
+
+  <div class="kolom2b">
+    <div class="panel">
+      <h2>Per kategori — abu-abu Oktober, hijau November</h2>
+      <p class="ket">Setiap kategori turun. Penghemat terbesar: makan di luar.</p>
+      <div id="banding-grafik"></div>
+      <p class="catatan"><b>Yang paling berhasil:</b> makan di luar turun Rp250.000 (masak 4× seminggu), belanja dapur turun Rp230.000 (belanja mingguan pakai daftar).</p>
+    </div>
+    <div class="panel">
+      <h2>Angka per kategori</h2>
+      <table>
+        <thead><tr><th>Kategori</th><th class="angka">Oktober</th><th class="angka">November</th><th class="angka">Selisih</th></tr></thead>
+        <tbody id="tabel-banding"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <p class="kaki">Cara membaca: selisih negatif berarti November lebih hemat. Tagihan tetap (listrik, internet, cicilan, SPP) tidak berubah — penghematan datang dari belanja yang bisa dipilih.</p>
+</main>
+
+<script type="module" src="banding.js"></script>
+</body>
+</html>

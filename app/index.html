@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dompet Keluarga — Anggaran Keluarga Wijaya, November 2026</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">Dompet <span>Keluarga</span></div>
+  <nav class="nav">
+    <a class="aktif" href="index.html">Dashboard</a>
+    <a href="tagihan.html">Tagihan</a>
+    <a href="banding.html">Banding</a>
+    <a href="target.html">Target</a>
+    <a href="transaksi.html">Transaksi</a>
+  </nav>
+  <div class="bulan">November 2026 · Keluarga Wijaya</div>
+</header>
+
+<main class="board">
+  <p class="intro">Gaji <b>Rp12,5 jt</b> diatur 50/30/20 — kebutuhan hemat, tabungan penuh, sisa masuk dana darurat.</p>
+
+  <section class="ringkasan" id="ringkasan"></section>
+
+  <section class="grafik3">
+    <div class="panel">
+      <h2>Alokasi pemasukan</h2>
+      <p class="ket">Ke mana perginya Rp12,5 jt bulan ini</p>
+      <div class="donat-wrap">
+        <div id="donat"></div>
+        <ul class="legenda" id="legenda-donat"></ul>
+      </div>
+    </div>
+    <div class="panel hanya-desktop">
+      <h2>Pengeluaran Jan–Nov 2026</h2>
+      <p class="ket">November paling hemat tahun ini: <b>Rp8,65 jt</b></p>
+      <div id="batang"></div>
+    </div>
+    <div class="panel hanya-desktop">
+      <h2>Tabungan naik</h2>
+      <p class="ket">Dari Rp1,8 jt (Jan) ke <b>Rp2,5 jt</b> (Nov)</p>
+      <div id="garis"></div>
+    </div>
+  </section>
+
+  <section class="bawah">
+    <div class="panel sembunyi-hp">
+      <h2>Tagihan November — 7 lunas, 2 menunggu</h2>
+      <p class="ket">Total tagihan Rp4.831.000 · lunas Rp3.442.000 · menunggu Rp1.389.000</p>
+      <div id="tagihan-ringkas"></div>
+      <p style="margin-top:8px"><a class="tautan" href="tagihan.html">Lihat semua tagihan + kalender jatuh tempo →</a></p>
+    </div>
+    <div class="panel">
+      <h2>Dana darurat — 57% dari target</h2>
+      <div class="darurat-angka">
+        <span class="besar" id="darurat-terkumpul"></span>
+        <span class="dari" id="darurat-target"></span>
+      </div>
+      <div class="rel"><div class="isi" id="darurat-bar" style="width:57%"></div></div>
+      <p class="catatan sembunyi-hp">Target 6 × pengeluaran bulanan. Sisa bulan ini Rp1.348.000 langsung masuk ke sini.</p>
+      <div class="mini-target" id="mini-target"></div>
+      <p style="margin-top:8px"><a class="tautan" href="target.html">Lihat semua target tabungan →</a></p>
+    </div>
+  </section>
+
+  <p class="kaki sembunyi-hp">Angka contoh satu keluarga di Jakarta: ayah karyawan, ibu katering, dua anak. Semua angka di situs ini saling cocok — cek di halaman Banding Bulan Lalu.</p>
+</main>
+
+<script type="module" src="dashboard.js"></script>
+</body>
+</html>

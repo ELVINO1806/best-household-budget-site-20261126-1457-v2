@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dompet Keluarga — Transaksi November 2026</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">Dompet <span>Keluarga</span></div>
+  <nav class="nav">
+    <a href="index.html">Dashboard</a>
+    <a href="tagihan.html">Tagihan</a>
+    <a href="banding.html">Banding</a>
+    <a href="target.html">Target</a>
+    <a class="aktif" href="transaksi.html">Transaksi</a>
+  </nav>
+  <div class="bulan">November 2026 · Keluarga Wijaya</div>
+</header>
+
+<main class="board">
+  <h1 class="judul">Transaksi — 10 terakhir, November 2026</h1>
+  <p class="subjudul">Masuk <b>Rp12.500.000</b> · keluar <b>Rp6.355.000</b> dalam 10 transaksi ini. Saring per kategori atau catat transaksi baru — total ikut berubah.</p>
+
+  <div class="panel">
+    <form class="sebaris" id="form-saring" style="margin-top:0">
+      <label for="saring-kategori">Tampilkan:</label>
+      <select id="saring-kategori">
+        <option>Semua</option>
+        <option>Pemasukan</option>
+        <option>Kebutuhan</option>
+        <option>Keinginan</option>
+        <option>Tagihan</option>
+        <option>Tabungan</option>
+      </select>
+      <span id="hitung-tampil" style="font-size:14px;font-weight:700"></span>
+    </form>
+    <table>
+      <thead><tr><th>Tanggal</th><th>Transaksi</th><th>Kategori</th><th class="angka">Jumlah</th></tr></thead>
+      <tbody id="tabel-transaksi"></tbody>
+    </table>
+    <form class="sebaris" id="form-transaksi">
+      <label>Catat baru:</label>
+      <input id="trx-nama" value="Belanja dapur — pasar" size="20" aria-label="Nama transaksi">
+      <select id="trx-kategori" aria-label="Kategori">
+        <option>Kebutuhan</option><option>Keinginan</option><option>Tagihan</option><option>Tabungan</option><option>Pemasukan</option>
+      </select>
+      <input id="trx-jumlah" type="number" value="250000" min="1000" step="1000" style="width:120px" aria-label="Jumlah rupiah">
+      <button type="submit">Catat keluar</button>
+    </form>
+    <p class="pesan" id="pesan-transaksi"></p>
+  </div>
+
+  <p class="kaki">Transaksi di sini contoh yang dicatat keluarga tiap kali uang bergerak; angka keluarnya cocok dengan kategori di Dashboard dan halaman Banding.</p>
+</main>
+
+<script type="module" src="transaksi.js"></script>
+</body>
+</html>
