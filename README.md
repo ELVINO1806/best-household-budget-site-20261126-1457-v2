@@ -29,3 +29,5 @@ berasal dari satu sumber data yang sama, jadi tidak pernah bertentangan.
 Sajikan `app/` dengan server statis apa pun (misalnya `python3 -m http.server`
 dari dalam `app/`), lalu buka `index.html`. Tanpa build step, tanpa request
 jaringan: semua script, gaya, dan grafik adalah file di bawah `app/`.
+
+[Entri untuk kompetisi Make the best household budget site](https://make.fun/bounty/best-household-budget-site-20261126-1457)

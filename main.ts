@@ -1,29 +1,46 @@
-// Menyerahkan situs Dompet Keluarga: menyalin app/ dan screenshots/
-// dari repositori ini ke direktori output, lalu menulis dossier.json
-// dari kedua folder itu dengan buildDossier dari vendor/makefun-frontend.ts.
-// Dijalankan dua kali oleh grader; kedua jalanan menulis byte yang sama.
-// Pustaka standar Node saja, tanpa jaringan. Di luar grader,
-// MAKEFUN_OUTPUT_DIR menggantikan /output.
-
-import { cpSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { buildDossier, DOSSIER_MAX_BYTES } from "./vendor/makefun-frontend.ts";
 
-const repoRoot = dirname(fileURLToPath(import.meta.url));
-const outputDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+import { DOSSIER_MAX_BYTES, buildDossier } from "./vendor/makefun-frontend.ts";
 
-// Mulai dari output kosong supaya jalanan kedua tidak mewarisi sisa jalanan pertama.
-rmSync(outputDir, { recursive: true, force: true });
+const repoDir = dirname(fileURLToPath(import.meta.url));
+const outputDir = process.env.MAKEFUN_OUTPUT_DIR || "/output";
+
+const folders = ["app", "screenshots"] as const;
+
+// Never remove the output directory itself: in the grading container it
+// is a mounted volume, and removing a mount point fails. Only the two
+// folders inside it are replaced, so re-runs stay safe and idempotent.
 mkdirSync(outputDir, { recursive: true });
 
-// Situs statis dan tangkapan layarnya, apa adanya.
-cpSync(join(repoRoot, "app"), join(outputDir, "app"), { recursive: true });
-cpSync(join(repoRoot, "screenshots"), join(outputDir, "screenshots"), { recursive: true });
-
-// Dossier dibangun dari isi repositori: teks dibatasi 160 KiB seperti aturan.
-const dossier = await buildDossier(repoRoot, { text_max_bytes: 163840 });
-if (dossier.length > DOSSIER_MAX_BYTES) {
-  throw new Error(`dossier.json ${dossier.length} byte melebihi batas ${DOSSIER_MAX_BYTES}`);
+for (const folder of folders) {
+  const source = join(repoDir, folder);
+  const target = join(outputDir, folder);
+  if (existsSync(target)) {
+    rmSync(target, { recursive: true, force: true });
+  }
+  cpSync(source, target, { recursive: true });
 }
+
+const indexHtml = join(outputDir, "app", "index.html");
+if (!existsSync(indexHtml)) {
+  throw new Error(`missing app/index.html in output directory: ${outputDir}`);
+}
+
+const dossier = await buildDossier(outputDir, {
+  text_max_bytes: 163840,
+  image_max_bytes: 262144,
+  images_max_count: 4,
+  app_max_files: 993,
+  app_max_bytes: 16777216,
+});
+
+if (dossier.byteLength > DOSSIER_MAX_BYTES) {
+  throw new Error(
+    `dossier too large: ${dossier.byteLength} bytes exceeds ${DOSSIER_MAX_BYTES}`,
+  );
+}
+
 writeFileSync(join(outputDir, "dossier.json"), dossier);
+console.log(`wrote dossier.json (${dossier.byteLength} bytes) to ${outputDir}`);
